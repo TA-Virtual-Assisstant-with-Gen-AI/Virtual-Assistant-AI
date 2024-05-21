@@ -25,23 +25,23 @@ const Navbar = () => {
         {/* Menu items for larger screens */}
         <div className="hidden md:flex items-center space-x-4">
           <Link legacyBehavior href="/">
-            <a className="text-blue-600 hover:text-blue-800 font-sans">Home</a>
+            <a className="text-blue-600 hover:text-blue-800 font-poppins">Home</a>
           </Link>
           {/* {isAuthenticated ? (
             <Link legacyBehavior href="/profile">
-              <a className="text-blue-600 hover:text-blue-800 font-sans">Profile</a>
+              <a className="text-blue-600 hover:text-blue-800 font-poppins">Profile</a>
             </Link>
           ) : (
-            <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-sans">
+            <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
               Sign In
             </button>
           )} */}
           <Link legacyBehavior href="/profile">
-            <a className="text-blue-600 hover:text-blue-800 font-sans">
+            <a className="text-blue-600 hover:text-blue-800 font-poppins">
               Profile
             </a>
           </Link>
-          <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-sans">
+          <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
             Sign In
           </button>
         </div>
@@ -57,18 +57,18 @@ const Navbar = () => {
         {menuOpen && (
           <div className="md:hidden absolute bg-white w-full left-0 top-[66px] flex flex-col items-center space-y-2 p-4">
             <Link legacyBehavior href="/">
-              <a className="text-blue-600 hover:text-blue-800 font-sans">
+              <a className="text-blue-600 hover:text-blue-800 font-poppins">
                 Home
               </a>
             </Link>
             {isAuthenticated ? (
               <Link legacyBehavior href="/profile">
-                <a className="text-blue-600 hover:text-blue-800 font-sans">
+                <a className="text-blue-600 hover:text-blue-800 font-poppins">
                   Profile
                 </a>
               </Link>
             ) : (
-              <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-sans">
+              <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
                 Sign In
               </button>
             )}

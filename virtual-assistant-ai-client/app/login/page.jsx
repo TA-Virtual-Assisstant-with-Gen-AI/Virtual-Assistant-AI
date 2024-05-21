@@ -11,9 +11,9 @@ export default function LoginPage() {
             src={logo_virtual_assistant.src}
           />
         </div>
-        <div className='mx-10 my-28 basis-1/2 font-sans text-2xl font-bold leading-tight text-black'>
+        <div className='mx-10 my-28 basis-1/2 font-poppins text-2xl leading-tight text-black'>
           <form>
-            <p className='mb-1 text-black'>Username</p>
+            <p className='mb-1 text-black font-semibold'>Username</p>
             <input
               className='focus:[#1E2E56] mb-4 h-10 w-full rounded-lg border border-black p-4 py-8 font-normal'
               placeholder='Username'
@@ -22,7 +22,7 @@ export default function LoginPage() {
               type='text'
             />
 
-            <p className='mb-1 text-black'>Password</p>
+            <p className='mb-1 text-black font-semibold'>Password</p>
             <input
               className='focus:[#1E2E56] mb-4 h-10 w-full rounded-lg border border-black p-4 py-8 font-normal'
               placeholder='Password'
@@ -31,7 +31,7 @@ export default function LoginPage() {
               type='password'
             />
 
-            <div className='font-sans text-2xl font-bold leading-tight text-black'>
+            <div className='text-2xl font-semibold leading-tight text-black'>
               <input
                 type='checkbox'
                 // checked={checked}
@@ -42,7 +42,7 @@ export default function LoginPage() {
             </div>
 
             <div className='mt-20 flex justify-center'>
-              <button className='justify-center rounded-lg border border-[#1E2E56] bg-[#1E2E56] px-20 py-2 text-center text-2xl text-white'>
+              <button className='justify-center rounded-lg border border-[#1E2E56] bg-[#1E2E56] px-20 py-2 font-semibold text-center text-2xl text-white'>
                 Login
               </button>
             </div>
