@@ -1,5 +1,5 @@
 import React from 'react';
-import logo_virtual_assistant from "../../public/img/logo_virtual_assistant.png";
+import logo_virtual_assistant from "@/public/img/logo_virtual_assistant.png";
 
 export default function LoginPage() {
   return (
