@@ -15,7 +15,7 @@ const Navbar = () => {
         {/* Logo */}
         <div className="flex items-center">
           <Image
-            src="/logo_fasilkom_navbar.png"
+            src="/img/logo_fasilkom_navbar.png"
             alt="Fasilkom Logo"
             width={175}
             height={75}
