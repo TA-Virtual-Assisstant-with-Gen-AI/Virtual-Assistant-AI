@@ -1,5 +1,16 @@
-.vscode
-.env
-node_modules
-dist
-.local
+# Node modules
+/node_modules
+
+# Build outputs
+/dist
+
+# Environment files
+/.env
+
+# Logs
+/logs
+*.log
+
+# Other
+/.vscode
+/.local
