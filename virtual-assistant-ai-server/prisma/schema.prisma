@@ -19,4 +19,21 @@ model User {
   username     String         @unique @db.VarChar
   password     String         @db.VarChar
   created_at   DateTime       @default(now())
+  messages     Message[]
+}
+
+model ChatSession {
+  id        Int        @id @default(autoincrement())
+  ended     Boolean    @default(false)
+  messages  Message[]
+}
+
+model Message {
+  id         Int      @id @default(autoincrement())
+  sessionId  Int
+  userId     Int
+  content    String
+  createdAt  DateTime @default(now())
+  ChatSession ChatSession @relation(fields: [sessionId], references: [id])
+  User       User       @relation(fields: [userId], references: [id])
 }
