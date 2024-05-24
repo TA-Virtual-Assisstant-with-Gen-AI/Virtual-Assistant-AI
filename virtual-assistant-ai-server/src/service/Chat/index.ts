@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import axios from 'axios';
 
 const prisma = new PrismaClient();
 
@@ -7,13 +8,26 @@ export async function createChatSession() {
 }
 
 export async function addMessageToSession(sessionId: number, userId: number, content: string) {
-    return prisma.message.create({
+
+    const userMessage = await prisma.message.create({
         data: {
             sessionId,
             userId,
             content,
         },
     });
+
+    const llmResponse = await callLLMAPI(content);
+
+    const botMessage = await prisma.message.create({
+        data: {
+            sessionId,
+            userId: 0, // userId 0 == message from bot
+            content: llmResponse,
+        },
+    });
+
+    return { userMessage, botMessage };
 }
 
 export async function getChatHistory(sessionId: number) {
@@ -28,4 +42,19 @@ export async function endChatSession(sessionId: number) {
         where: { id: sessionId },
         data: { ended: true },
     });
+}
+
+async function callLLMAPI(prompt: string): Promise<string> {
+    const apiKey = process.env.LLM_API;
+    if (!apiKey) {
+        throw new Error('LLM_API key is not set in environment variables');
+    }
+
+    try {
+        const response = await axios.post(apiKey, { input_str: prompt });
+        return response.data.Answer; // response format { Answer: "..." }
+    } catch (error) {
+        console.error('Error calling LLM API:', error);
+        throw new Error('Failed to get response from LLM API');
+    }
 }
