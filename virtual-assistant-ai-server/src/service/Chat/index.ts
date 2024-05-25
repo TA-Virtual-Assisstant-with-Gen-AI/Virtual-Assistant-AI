@@ -8,7 +8,6 @@ export async function createChatSession() {
 }
 
 export async function addMessageToSession(sessionId: number, userId: number, content: string) {
-
     const userMessage = await prisma.message.create({
         data: {
             sessionId,
@@ -44,6 +43,13 @@ export async function endChatSession(sessionId: number) {
     });
 }
 
+export async function activateChatSession(sessionId: number) {
+    return prisma.chatSession.update({
+        where: { id: sessionId },
+        data: { ended: false },
+    });
+}
+
 async function callLLMAPI(prompt: string): Promise<string> {
     const apiKey = process.env.LLM_API;
     if (!apiKey) {
@@ -52,7 +58,7 @@ async function callLLMAPI(prompt: string): Promise<string> {
 
     try {
         const response = await axios.post(apiKey, { input_str: prompt });
-        return response.data.Answer; // response format { Answer: "..." }
+        return response.data.Answer;
     } catch (error) {
         console.error('Error calling LLM API:', error);
         throw new Error('Failed to get response from LLM API');
