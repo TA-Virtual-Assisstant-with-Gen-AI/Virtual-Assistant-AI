@@ -51,6 +51,9 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        kuning_ui: '#F6DB00',
+        biru_fasilkom: "#1E2E56",
+        merah_fasilkom: "#C4332E",
       },
       fontFamily: {
         'poppins': ['Poppins', 'sans-serif'],
