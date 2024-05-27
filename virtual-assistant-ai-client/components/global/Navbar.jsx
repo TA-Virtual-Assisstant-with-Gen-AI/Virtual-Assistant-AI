@@ -25,11 +25,11 @@ const Navbar = () => {
         {/* Menu items for larger screens */}
         <div className="hidden md:flex items-center space-x-4">
           <Link legacyBehavior href="/">
-            <a className="text-blue-600 hover:text-blue-800 font-poppins">Home</a>
+            <a className="text-biru_fasilkom hover:text-blue-600 font-poppins">Home</a>
           </Link>
           {/* {isAuthenticated ? (
             <Link legacyBehavior href="/profile">
-              <a className="text-blue-600 hover:text-blue-800 font-poppins">Profile</a>
+              <a className="text-biru_fasilkom hover:text-blue-600 font-poppins">Profile</a>
             </Link>
           ) : (
             <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
@@ -37,11 +37,11 @@ const Navbar = () => {
             </button>
           )} */}
           <Link legacyBehavior href="/profile">
-            <a className="text-blue-600 hover:text-blue-800 font-poppins">
+            <a className="text-biru_fasilkom hover:text-blue-600 font-poppins">
               Profile
             </a>
           </Link>
-          <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
+          <button className="bg-biru_fasilkom text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
             Sign In
           </button>
         </div>
@@ -68,7 +68,7 @@ const Navbar = () => {
                 </a>
               </Link>
             ) : (
-              <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
+              <button className="bg-biru_fasilkom text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
                 Sign In
               </button>
             )}
