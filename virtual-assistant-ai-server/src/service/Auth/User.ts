@@ -11,7 +11,6 @@ export async function getUser(payload: IUser) {
         const user = await prisma.user.findFirst({
             where: {
                 email: payload.email?payload.email:"",
-                username: payload.username?payload.username:"",
                 password: payload.password?payload.password:""
             }
         })
