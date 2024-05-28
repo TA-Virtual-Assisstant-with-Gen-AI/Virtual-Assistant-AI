@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { validateEmail, validatePassword } from './validateEmailPassword';
 import logo_virtual_assistant from '@/public/img/logo_virtual_assistant.png';
 
@@ -10,6 +11,7 @@ export default function SignUpPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const router = useRouter();
 
   const handleSignUp = () => {
     const newErrors = {};
@@ -28,6 +30,7 @@ export default function SignUpPage() {
     if (Object.keys(newErrors).length === 0) {
       // Handle sign-up logic here
       console.log('Sign-up successful');
+      router.push('/login'); // Navigate to login page after successful sign-up
     }
   };
 
