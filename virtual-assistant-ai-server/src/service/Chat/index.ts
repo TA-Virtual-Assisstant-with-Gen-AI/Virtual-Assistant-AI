@@ -3,8 +3,35 @@ import axios from 'axios';
 
 const prisma = new PrismaClient();
 
-export async function createChatSession() {
-    return prisma.chatSession.create({ data: {} });
+export async function createChatSession(initiatedBy: number) {
+    return prisma.chatSession.create({
+        data: {
+            initiatedBy,
+        },
+    });
+}
+
+export async function getChatSessions() {
+    return prisma.chatSession.findMany({
+        include: {
+            User: true,
+            messages: true,
+        },
+    });
+}
+
+export async function getChatSessionById(sessionId: number) {
+    return prisma.chatSession.findUnique({
+        where: { id: sessionId },
+        include: {
+            messages: {
+                include: {
+                    User: true
+                }
+            },
+            User: true,
+        },
+    });
 }
 
 export async function addMessageToSession(sessionId: number, userId: number, content: string) {
