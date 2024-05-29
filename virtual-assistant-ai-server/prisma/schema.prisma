@@ -27,6 +27,7 @@ model ChatSession {
   id          Int        @id @default(autoincrement())
   ended       Boolean    @default(false)
   initiatedBy Int
+  title       String?    @db.VarChar
   User        User       @relation("InitiatedChatSessions", fields: [initiatedBy], references: [id])
   messages    Message[]
 }
