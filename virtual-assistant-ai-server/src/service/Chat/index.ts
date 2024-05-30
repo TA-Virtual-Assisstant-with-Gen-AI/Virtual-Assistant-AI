@@ -43,6 +43,19 @@ export async function addMessageToSession(sessionId: number, userId: number, con
         },
     });
 
+    // If it's the first message in the session, set the session title
+    const messagesCount = await prisma.message.count({
+        where: { sessionId },
+    });
+
+    if (messagesCount === 1) {
+        const title = content.length > 50 ? content.substring(0, 50) + '...' : content;
+        await prisma.chatSession.update({
+            where: { id: sessionId },
+            data: { title },
+        });
+    }
+    
     const llmResponse = await callLLMAPI(content);
 
     const botMessage = await prisma.message.create({
