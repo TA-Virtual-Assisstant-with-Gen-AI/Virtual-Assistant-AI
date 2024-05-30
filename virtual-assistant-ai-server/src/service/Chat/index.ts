@@ -3,12 +3,28 @@ import axios from 'axios';
 
 const prisma = new PrismaClient();
 
+let pendingSessions: { [key: number]: { initiatedBy: number; createdAt: Date } } = {};
+
 export async function createChatSession(initiatedBy: number) {
-    return prisma.chatSession.create({
-        data: {
-            initiatedBy,
-        },
-    });
+    const sessionId = Date.now(); // Using timestamp as a temporary session ID
+    pendingSessions[sessionId] = { initiatedBy, createdAt: new Date() };
+    return { sessionId };
+}
+
+async function saveChatSession(sessionId: number, title: string) {
+    const session = pendingSessions[sessionId];
+    if (session) {
+        const savedSession = await prisma.chatSession.create({
+            data: {
+                initiatedBy: session.initiatedBy,
+                createdAt: session.createdAt,
+                title,
+            },
+        });
+        delete pendingSessions[sessionId];
+        return savedSession;
+    }
+    throw new Error('Session not found');
 }
 
 export async function getChatSessions() {
@@ -26,8 +42,8 @@ export async function getChatSessionById(sessionId: number) {
         include: {
             messages: {
                 include: {
-                    User: true
-                }
+                    User: true,
+                },
             },
             User: true,
         },
@@ -35,6 +51,22 @@ export async function getChatSessionById(sessionId: number) {
 }
 
 export async function addMessageToSession(sessionId: number, userId: number, content: string) {
+    let chatSession;
+
+    if (pendingSessions[sessionId]) {
+        const title = content.length > 50 ? content.substring(0, 50) + '...' : content;
+        chatSession = await saveChatSession(sessionId, title);
+        sessionId = chatSession.id;
+    } else {
+        chatSession = await prisma.chatSession.findUnique({
+            where: { id: sessionId },
+        });
+    }
+
+    if (!chatSession) {
+        throw new Error('Session not found');
+    }
+
     const userMessage = await prisma.message.create({
         data: {
             sessionId,
@@ -43,19 +75,6 @@ export async function addMessageToSession(sessionId: number, userId: number, con
         },
     });
 
-    // If it's the first message in the session, set the session title
-    const messagesCount = await prisma.message.count({
-        where: { sessionId },
-    });
-
-    if (messagesCount === 1) {
-        const title = content.length > 50 ? content.substring(0, 50) + '...' : content;
-        await prisma.chatSession.update({
-            where: { id: sessionId },
-            data: { title },
-        });
-    }
-    
     const llmResponse = await callLLMAPI(content);
 
     const botMessage = await prisma.message.create({

@@ -32,12 +32,8 @@ export const getSessionById = async (req: Request, res: Response) => {
 
 export const addMessage = async (req: Request, res: Response) => {
     try {
-        console.log("masuk add message berhasil")
-        // console.log(req.body)
         const { sessionId, userId, message } = req.body;
-        console.log("masuk add message berhasil part 2")
-        const { userMessage, botMessage } = await addMessageToSession(sessionId, userId, message);
-        console.log("masuk add message berhasil part 3")
+        const { userMessage, botMessage } = await addMessageToSession(Number(sessionId), userId, message);
         res.status(200).json({ userMessage, botMessage });
     } catch (error) {
         res.status(500).json({ error: 'Failed to add message' });
@@ -57,7 +53,7 @@ export const getHistory = async (req: Request, res: Response) => {
 export const endSession = async (req: Request, res: Response) => {
     try {
         const { sessionId } = req.body;
-        await endChatSession(sessionId);
+        await endChatSession(Number(sessionId));
         res.status(200).send('Chat session ended successfully');
     } catch (error) {
         res.status(500).json({ error: 'Failed to end session' });
