@@ -1,14 +1,12 @@
-import { PrismaClient } from "@prisma/client";
+import { Prisma } from "../Prisma";
 import { IUser } from ".";
 import { DatabaseError } from "../../error";
 
 
-const prisma = new PrismaClient()
-
 export async function getUser(payload: IUser) {
     try {
         console.log(payload)
-        const user = await prisma.user.findFirst({
+        const user = await Prisma.client.user.findFirst({
             where: {
                 email: payload.email?payload.email:"",
                 password: payload.password?payload.password:""
@@ -22,7 +20,7 @@ export async function getUser(payload: IUser) {
 
 export async function getUserByUsername(username: string) {
     try {
-        const user = await prisma.user.findFirst({
+        const user = await Prisma.client.user.findFirst({
             where: {
                 username: username?username:""
             }
@@ -36,7 +34,7 @@ export async function getUserByUsername(username: string) {
 
 export async function getUserByEmail(email: string) {
     try {
-        const user = await prisma.user.findFirst({
+        const user = await Prisma.client.user.findFirst({
             where: {
                 email: email?email:""
             }
@@ -50,7 +48,7 @@ export async function getUserByEmail(email: string) {
 
 export async function createUser(payload: IUser) {
     try {
-        const user = await prisma.user.create({
+        const user = await Prisma.client.user.create({
             data: {
                 email: payload.email?payload.email:"",
                 username: payload.username?payload.username:"",

@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { Prisma } from '../Prisma';
 import axios from 'axios';
-
-const prisma = new PrismaClient();
 
 let pendingSessions: { [key: number]: { initiatedBy: number; createdAt: Date } } = {};
 
@@ -14,7 +12,7 @@ export async function createChatSession(initiatedBy: number) {
 async function saveChatSession(sessionId: number, title: string) {
     const session = pendingSessions[sessionId];
     if (session) {
-        const savedSession = await prisma.chatSession.create({
+        const savedSession = await Prisma.client.chatSession.create({
             data: {
                 initiatedBy: session.initiatedBy,
                 createdAt: session.createdAt,
@@ -28,7 +26,7 @@ async function saveChatSession(sessionId: number, title: string) {
 }
 
 export async function getChatSessions() {
-    return prisma.chatSession.findMany({
+    return Prisma.client.chatSession.findMany({
         include: {
             User: true,
             messages: true,
@@ -37,7 +35,7 @@ export async function getChatSessions() {
 }
 
 export async function getChatSessionById(sessionId: number) {
-    return prisma.chatSession.findUnique({
+    return Prisma.client.chatSession.findUnique({
         where: { id: sessionId },
         include: {
             messages: {
@@ -58,7 +56,7 @@ export async function addMessageToSession(sessionId: number, userId: number, con
         chatSession = await saveChatSession(sessionId, title);
         sessionId = chatSession.id;
     } else {
-        chatSession = await prisma.chatSession.findUnique({
+        chatSession = await Prisma.client.chatSession.findUnique({
             where: { id: sessionId },
         });
     }
@@ -67,7 +65,7 @@ export async function addMessageToSession(sessionId: number, userId: number, con
         throw new Error('Session not found');
     }
 
-    const userMessage = await prisma.message.create({
+    const userMessage = await Prisma.client.message.create({
         data: {
             sessionId,
             userId,
@@ -77,7 +75,7 @@ export async function addMessageToSession(sessionId: number, userId: number, con
 
     const llmResponse = await callLLMAPI(content);
 
-    const botMessage = await prisma.message.create({
+    const botMessage = await Prisma.client.message.create({
         data: {
             sessionId,
             userId: 0, // userId 0 == message from bot
@@ -89,21 +87,21 @@ export async function addMessageToSession(sessionId: number, userId: number, con
 }
 
 export async function getChatHistory(sessionId: number) {
-    return prisma.message.findMany({
+    return Prisma.client.message.findMany({
         where: { sessionId },
         orderBy: { createdAt: 'asc' },
     });
 }
 
 export async function endChatSession(sessionId: number) {
-    return prisma.chatSession.update({
+    return Prisma.client.chatSession.update({
         where: { id: sessionId },
         data: { ended: true },
     });
 }
 
 export async function activateChatSession(sessionId: number) {
-    return prisma.chatSession.update({
+    return Prisma.client.chatSession.update({
         where: { id: sessionId },
         data: { ended: false },
     });

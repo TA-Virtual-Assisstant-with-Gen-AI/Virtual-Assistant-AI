@@ -1,14 +1,11 @@
-import { PrismaClient } from "@prisma/client";
-import { IUser } from ".";
 import { DatabaseError } from "../../error";
-
-const prisma = new PrismaClient()
+import { Prisma } from "../Prisma";
 
 export async function ensureBotUserExists() {
     try {
-        const botUser = await prisma.user.findUnique({ where: { id: 0 } });
+        const botUser = await Prisma.client.user.findUnique({ where: { id: 0 } });
         if (!botUser) {
-            await prisma.user.create({
+            await Prisma.client.user.create({
                 data: {
                     id: 0,
                     email: 'bot@chatgpt.com',
