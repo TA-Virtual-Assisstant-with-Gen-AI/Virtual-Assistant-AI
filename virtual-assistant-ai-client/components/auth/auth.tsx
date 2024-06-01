@@ -1,0 +1,22 @@
+import axios from 'axios';
+import Cookies from 'js-cookie';
+
+const API_URI = process.env.NEXT_PUBLIC_API_URI;
+
+export const handleLogin = async (email: string, password: string) => {
+  try {
+    const response = await axios.post(`${API_URI}/auth/login`, { email, password });
+    const { token, user } = response.data;
+
+    // Set the token in cookies
+    Cookies.set('token', token);
+
+    // Set the user in local storage
+    localStorage.setItem('user', JSON.stringify(user));
+
+    return { success: true, user };
+  } catch (error: any) {
+    console.error('Failed to login:', error);
+    return { success: false, message: error.response?.data?.message || 'Login failed' };
+  }
+};
