@@ -5,6 +5,7 @@ import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import logo_virtual_assistant from '@/public/img/logo_virtual_assistant.png';
 import ProtectedRoute from '@/components/auth/protectedRoute';
+import axiosInstance from '@/components/auth/axiosInstance';
 
 export default function NewSession() {
   const [loading, setLoading] = useState(false);
@@ -14,7 +15,7 @@ export default function NewSession() {
   const handleCreateSession = async () => {
     setLoading(true);
     try {
-      const response = await axios.post(`${API_URI}/chat/session`, {
+      const response = await axiosInstance.post(`${API_URI}/chat/session`, {
         userId: 2,
       });
       const { sessionId } = response.data;
