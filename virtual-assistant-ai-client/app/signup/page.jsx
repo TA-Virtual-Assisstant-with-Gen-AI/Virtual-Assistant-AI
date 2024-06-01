@@ -1,7 +1,8 @@
-"use client";
+'use client';
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { handleSignUp as apiHandleSignUp } from '@/components/auth/auth'; // Import handleSignUp from auth component
 import { validateEmail, validatePassword } from './validateEmailPassword';
 import logo_virtual_assistant from '@/public/img/logo_virtual_assistant.png';
 
@@ -11,9 +12,10 @@ export default function SignUpPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const [error, setError] = useState('');
   const router = useRouter();
 
-  const handleSignUp = () => {
+  const handleSignUp = async () => {
     const newErrors = {};
     if (!validateEmail(email)) {
       newErrors.email = 'Invalid email address';
@@ -28,9 +30,13 @@ export default function SignUpPage() {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      // Handle sign-up logic here
-      console.log('Sign-up successful');
-      router.push('/login'); // Navigate to login page after successful sign-up
+      const { success, message } = await apiHandleSignUp(email, username, password);
+      if (success) {
+        console.log('Sign-up successful');
+        router.push('/login'); // Navigate to login page after successful sign-up
+      } else {
+        setError(message);
+      }
     }
   };
 
@@ -43,7 +49,6 @@ export default function SignUpPage() {
               Sign up
             </h1>
             <div className='mt-8 w-full flex-1'>
-
               <div className='mx-auto max-w-xs'>
                 <input
                   className='w-full rounded-lg border border-gray-200 bg-gray-100 px-8 py-4 text-sm font-medium placeholder-gray-500 focus:border-gray-400 focus:bg-white focus:outline-none'
@@ -57,7 +62,7 @@ export default function SignUpPage() {
                     {errors.email}
                   </div>
                 )}
-                
+
                 <input
                   className='mt-5 w-full rounded-lg border border-gray-200 bg-gray-100 px-8 py-4 text-sm font-medium placeholder-gray-500 focus:border-gray-400 focus:bg-white focus:outline-none'
                   type='text'
@@ -65,7 +70,7 @@ export default function SignUpPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                 />
-                
+
                 <input
                   className='mt-5 w-full rounded-lg border border-gray-200 bg-gray-100 px-8 py-4 text-sm font-medium placeholder-gray-500 focus:border-gray-400 focus:bg-white focus:outline-none'
                   type='password'
@@ -78,7 +83,7 @@ export default function SignUpPage() {
                     {errors.password}
                   </div>
                 )}
-                
+
                 <input
                   className='mt-5 w-full rounded-lg border border-gray-200 bg-gray-100 px-8 py-4 text-sm font-medium placeholder-gray-500 focus:border-gray-400 focus:bg-white focus:outline-none'
                   type='password'
@@ -91,11 +96,13 @@ export default function SignUpPage() {
                     {errors.confirmPassword}
                   </div>
                 )}
-                
+
                 <button
                   className='focus:shadow-outline mt-5 flex w-full items-center justify-center rounded-lg bg-biru_fasilkom py-4 font-semibold tracking-wide text-gray-100 transition-all duration-300 ease-in-out hover:bg-blue-800 focus:outline-none'
                   onClick={handleSignUp}
-                  disabled={!email || !username || !password || !confirmPassword}
+                  disabled={
+                    !email || !username || !password || !confirmPassword
+                  }
                 >
                   <svg
                     className='-ml-2 h-6 w-6'
@@ -111,22 +118,20 @@ export default function SignUpPage() {
                   </svg>
                   <span className='ml-3'>Sign Up</span>
                 </button>
-                <p className='mt-6 text-center text-xs text-gray-600'>
-                  I agree to abide by templatana's
+                {error && (
+                  <div className='mt-5 text-xs text-red-500'>
+                    {error}
+                  </div>
+                )}
+                <div className='text-s text-gray-500 mt-4'>
+                  Already have an account?
                   <a
-                    href='#'
-                    className='border-b border-dotted border-gray-500'
+                    href='/login'
+                    className='ml-1 font-bold text-blue-500 hover:text-blue-700'
                   >
-                    Terms of Service
+                    Sign in
                   </a>
-                  and its
-                  <a
-                    href='#'
-                    className='border-b border-dotted border-gray-500'
-                  >
-                    Privacy Policy
-                  </a>
-                </p>
+                </div>
               </div>
             </div>
           </div>
