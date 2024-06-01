@@ -1,5 +1,6 @@
 import axios from 'axios';
 import Cookies from 'js-cookie';
+import axiosInstance from './axiosInstance';
 
 const API_URI = process.env.NEXT_PUBLIC_API_URI;
 
@@ -33,5 +34,22 @@ export const handleSignUp = async (email: string, username: string, password: st
   } catch (error: any) {
     console.error('Failed to sign up:', error);
     return { success: false, message: error.response?.data?.message || 'Sign up failed' };
+  }
+};
+
+export const handleLogout = async () => {
+  try {
+    const response = await axiosInstance.post('/auth/logout');
+    if (response.status === 200) {
+      // Clear the token and user data
+      Cookies.remove('token');
+      localStorage.removeItem('user');
+      return { success: true, message: response.data.message };
+    } else {
+      return { success: false, message: response.data.message || 'Logout failed' };
+    }
+  } catch (error: any) {
+    console.error('Failed to logout:', error);
+    return { success: false, message: error.response?.data?.message || 'Logout failed' };
   }
 };
