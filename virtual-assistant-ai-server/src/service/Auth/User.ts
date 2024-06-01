@@ -1,7 +1,7 @@
 import { Prisma } from "../Prisma";
 import { IUser } from ".";
 import { DatabaseError } from "../../error";
-
+import bcrypt from 'bcrypt';
 
 export async function getUser(payload: IUser) {
     try {
@@ -47,12 +47,13 @@ export async function getUserByEmail(email: string) {
 }
 
 export async function createUser(payload: IUser) {
+    const hashedPassword = await bcrypt.hash(payload.password, 10)
     try {
         const user = await Prisma.client.user.create({
             data: {
                 email: payload.email?payload.email:"",
                 username: payload.username?payload.username:"",
-                password: payload.password?payload.password:""
+                password: hashedPassword
             }
         })
 
