@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import axios from 'axios';
 
 export default function Home() {
   const [sessions, setSessions] = useState([]);
@@ -11,9 +12,8 @@ export default function Home() {
   useEffect(() => {
     const fetchSessions = async () => {
       try {
-        const response = await fetch(`${API_URI}/chat/sessions`);
-        const data = await response.json();
-        setSessions(data);
+        const response = await axios.get(`${API_URI}/chat/sessions`);
+        setSessions(response.data);
       } catch (error) {
         console.error('Failed to fetch sessions:', error);
       }
@@ -62,7 +62,7 @@ export default function Home() {
                   className='cursor-pointer border-t'
                   onClick={() => handleRowClick(session.id)}
                 >
-                  <td className='px-6 py-4'>
+                  <td className='px-4 py-4'>
                     <a
                       href='#'
                       className='text-blue-500 hover:text-blue-700'
@@ -75,13 +75,13 @@ export default function Home() {
                     </a>
                   </td>
 
-                  <td className='items-center px-6 py-4'>
+                  <td className='px-2.5 py-4'>
                     <span className='ml-2'>{session.User.username}</span>
                   </td>
-                  <td className='px-6 py-4 text-center'>
+                  <td className='px-6 py-4'>
                     {session.messages.length}
                   </td>
-                  <td className='px-6 py-4'>
+                  <td className='px-5 py-4'>
                     <a className='text-black'>{session.User.username}</a>
                     <br />
                     <span className='text-gray-500'>
