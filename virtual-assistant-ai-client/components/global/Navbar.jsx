@@ -1,25 +1,47 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie';
+import { handleLogout } from '@/components/auth/auth';
 
-// const Navbar = ({ isAuthenticated }) => {
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    const token = Cookies.get('token');
+    setIsAuthenticated(!!token);
+  }, []);
+
+  const handleLogoutClick = async () => {
+    const { success } = await handleLogout();
+    if (success) {
+      setIsAuthenticated(false);
+      router.push('/login'); // Redirect to the login page after successful logout
+    } else {
+      console.error('Failed to logout');
+    }
+  };
 
   return (
     <div className='border-b bg-white p-2'>
       <div className='container mx-auto flex items-center justify-between'>
         {/* Logo */}
         <div className='flex items-center'>
-          <Image
-            src='/img/logo_fasilkom_navbar.png'
-            alt='Fasilkom Logo'
-            width={175}
-            height={75}
-          />
+          <Link legacyBehavior href='/'>
+            <a>
+              <Image
+                src='/img/logo_fasilkom_navbar.png'
+                alt='Fasilkom Logo'
+                width={175}
+                height={75}
+              />
+            </a>
+          </Link>
         </div>
 
         {/* Menu items for larger screens */}
@@ -29,26 +51,20 @@ const Navbar = () => {
               Home
             </a>
           </Link>
-          {/* {isAuthenticated ? (
-            <Link legacyBehavior href="/profile">
-              <a className="text-biru_fasilkom hover:text-blue-600 font-poppins">Profile</a>
-            </Link>
-          ) : (
-            <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800 font-poppins">
-              Sign In
+          {isAuthenticated ? (
+            <button
+              className='rounded bg-merah_fasilkom px-4 py-2 font-poppins text-white hover:bg-red-800'
+              onClick={handleLogoutClick}
+            >
+              Log Out
             </button>
-          )} */}
-          {/* <Link legacyBehavior href="/profile">
-            <a className="text-biru_fasilkom hover:text-blue-600 font-poppins">
-              Profile
-            </a>
-          </Link> */}
-          <button className='rounded bg-merah_fasilkom px-4 py-2 font-poppins text-white hover:bg-red-800'>
-            Log Out
-          </button>
-          <button className='rounded bg-biru_fasilkom px-4 py-2 font-poppins text-white hover:bg-blue-800'>
-            Sign In
-          </button>
+          ) : (
+            <Link legacyBehavior href='/login'>
+              <a className='rounded bg-biru_fasilkom px-4 py-2 font-poppins text-white hover:bg-blue-800'>
+                Sign In
+              </a>
+            </Link>
+          )}
         </div>
 
         {/* Mobile menu toggle */}
@@ -67,18 +83,18 @@ const Navbar = () => {
               </a>
             </Link>
             {isAuthenticated ? (
-              // <Link legacyBehavior href="/profile">
-              //   <a className="text-blue-600 hover:text-blue-800 font-poppins">
-              //     Profile
-              //   </a>
-              // </Link>
-              <button className='rounded bg-merah_fasilkom px-4 py-2 font-poppins text-white hover:bg-red-800'>
+              <button
+                className='rounded bg-merah_fasilkom px-4 py-2 font-poppins text-white hover:bg-red-800'
+                onClick={handleLogoutClick}
+              >
                 Log Out
               </button>
             ) : (
-              <button className='rounded bg-biru_fasilkom px-4 py-2 font-poppins text-white hover:bg-blue-800'>
-                Sign In
-              </button>
+              <Link legacyBehavior href='/login'>
+                <a className='rounded bg-biru_fasilkom px-4 py-2 font-poppins text-white hover:bg-blue-800'>
+                  Sign In
+                </a>
+              </Link>
             )}
           </div>
         )}
