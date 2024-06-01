@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import ProtectedRoute from '@/components/auth/protectedRoute';
+import axiosInstance from '@/components/auth/axiosInstance';
 
 export default function Home() {
   const [sessions, setSessions] = useState([]);
@@ -13,7 +14,7 @@ export default function Home() {
   useEffect(() => {
     const fetchSessions = async () => {
       try {
-        const response = await axios.get(`${API_URI}/chat/sessions`);
+        const response = await axiosInstance.get(`${API_URI}/chat/sessions`);
         setSessions(response.data);
       } catch (error) {
         console.error('Failed to fetch sessions:', error);
@@ -24,7 +25,7 @@ export default function Home() {
   }, [API_URI]);
 
   const handleRowClick = (sessionId) => {
-    router.push(`${API_URI}/chat/sessions/${sessionId}`);
+    router.push(`/chat/${sessionId}`)
   };
 
   return (
