@@ -43,3 +43,32 @@ export class ServiceUnavailableError extends CustomError {
         super(`Service error: ${message}`)
     }
 }
+
+type ErrorData = {
+  /**
+   * status for http status response
+   */
+  status: number,
+  /**
+   * code for documentations
+   */
+  code?: string,
+  title?: string,
+  description?: string,
+  [x: string]: any
+}
+
+export class RequestError extends Error {
+  public data: ErrorData
+
+  /**
+   * Error Constructor
+   * @param message Error message, also parsed into `{ error: { message: '<msg_string>' } }` in body
+   * @param data ErrorData
+   */
+  constructor(message: string, data: ErrorData) {
+    super(message)
+    this.name = 'RequestError'
+    this.data = data
+  }
+}
