@@ -1,24 +1,26 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import axios from 'axios';
 import ProtectedRoute from '@/components/auth/protectedRoute';
+import axiosInstance from '@/components/auth/axiosInstance';
 
 export default function ChatSession() {
   const [session, setSession] = useState(null);
   const [message, setMessage] = useState('');
-  const router = useRouter();
   const { sessionId } = useParams();
   const API_URI = process.env.NEXT_PUBLIC_API_URI;
 
   useEffect(() => {
+    console.log('MASUK CHAT SESSION PAGE 1!!!!');
     const fetchSession = async () => {
       try {
-        const response = await axios.get(
-          `${API_URI}/chat/sessions/${sessionId}`
+        const response = await axiosInstance.get(
+          `${API_URI}/chat/session/${sessionId}`
         );
         setSession(response.data);
+        console.log(session);
       } catch (error) {
         console.error('Failed to fetch session:', error);
       }
@@ -31,7 +33,7 @@ export default function ChatSession() {
     if (!message.trim()) return;
 
     try {
-      const response = await axios.post(`${API_URI}/chat/message`, {
+      const response = await axiosInstance.post(`${API_URI}/chat/message`, {
         sessionId,
         userId: 1,
         message,
@@ -62,13 +64,13 @@ export default function ChatSession() {
               {session.messages.map((msg) => (
                 <div key={msg.id} className='mb-4'>
                   <div
-                    className={`rounded p-4 ${msg.userId === 0 ? 'bg-blue-100' : 'bg-gray-200'}`}
+                    className={`rounded p-4 ${msg.userId === 0 ? 'bg-gray-200' : 'bg-blue-100'}`}
                   >
-                    <p>{msg.content}</p>
                     <small className='text-gray-500'>
-                      {msg.User.username} -{' '}
+                      {msg.User?.username || ''} -{' '}
                       {new Date(msg.createdAt).toLocaleString()}
                     </small>
+                    <p>{msg.content}</p>
                   </div>
                 </div>
               ))}
