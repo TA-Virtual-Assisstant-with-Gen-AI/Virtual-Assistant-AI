@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import { defaultRouter } from './routes';
 import { errorHandling } from './middleware/error';
 import cors from 'cors';
-import https from 'http';
+import http from 'http';
 import { Server } from 'socket.io';
 import configureSocket from './utils/socket';
 import { ensureBotUserExists } from './service/Auth/Bot';
@@ -13,7 +13,7 @@ dotenv.config();
 (async() => {
   const app: Express = express();
   const port = process.env.PORT || 3000;
-  const server = https.createServer(app);
+  const server = http.createServer(app);
   const io = new Server(server, {
     cors: {
         origin: '*',
@@ -47,6 +47,6 @@ dotenv.config();
   });
 
   server.listen(port, () => {
-    console.log(`[server]: Server is running at https://localhost:${port}`);
+    console.log(`[server]: Server is running at http://localhost:${port}`);
   });
 })()
