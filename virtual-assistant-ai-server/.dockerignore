@@ -1,0 +1,19 @@
+# Node modules
+node_modules
+
+# Environment variables
+.env
+
+# Logs
+logs
+*.log
+
+# Build output
+dist
+
+# Git
+.git
+.gitignore
+
+# Optionally exclude README.md if it's not needed in the image
+README.md
