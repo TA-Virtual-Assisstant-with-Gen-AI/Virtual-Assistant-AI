@@ -10,6 +10,6 @@ export function chatRouter(): Router {
     route.post('/end', endSession);
     route.get('/sessions', getSessions);
     route.get('/session/:sessionId', getSessionById);
-    
+
     return route
 }
