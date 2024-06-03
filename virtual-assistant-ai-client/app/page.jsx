@@ -28,6 +28,10 @@ export default function Home() {
     router.push(`/chat/${sessionId}`)
   };
 
+  const handleAddNewSessionClick = () => {
+    router.push('/chat/new-session');
+  };
+
   return (
     <ProtectedRoute>
       <div className='min-h-screen bg-gray-100'>
@@ -36,7 +40,8 @@ export default function Home() {
             <div className='flex items-center'>
               <h1 className='ml-4 text-4xl font-bold'>Virtual Assistant AI</h1>
             </div>
-            <button className='rounded bg-biru_fasilkom px-4 py-2 text-white hover:bg-blue-700'>
+            <button className='rounded bg-biru_fasilkom px-4 py-2 text-white hover:bg-blue-700'
+            onClick={handleAddNewSessionClick}>
               Add new discussion thread
             </button>
           </header>
@@ -89,7 +94,7 @@ export default function Home() {
                         {new Date(
                           session.messages[
                             session.messages.length - 1
-                          ].createdAt
+                          ]?.createdAt
                         ).toLocaleString()}
                       </span>
                     </td>
