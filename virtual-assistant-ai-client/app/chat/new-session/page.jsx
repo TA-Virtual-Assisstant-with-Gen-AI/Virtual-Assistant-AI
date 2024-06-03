@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import logo_virtual_assistant from '@/public/img/logo_virtual_assistant.png';
 import ProtectedRoute from '@/components/auth/protectedRoute';
 import axiosInstance from '@/components/auth/axiosInstance';
+import Image from 'next/image';
 
 export default function NewSession() {
   const [loading, setLoading] = useState(false);
@@ -15,10 +15,14 @@ export default function NewSession() {
   const handleCreateSession = async () => {
     setLoading(true);
     try {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      const userId = user.id;
+
       const response = await axiosInstance.post(`${API_URI}/chat/session`, {
-        userId: 2,
+        userId: userId,
       });
-      const { sessionId } = response.data;
+      console.log(response.data);
+      const sessionId = response.data.id;
       router.push(`/chat/${sessionId}`);
     } catch (error) {
       console.error('Failed to create session:', error);
@@ -30,10 +34,12 @@ export default function NewSession() {
     <ProtectedRoute>
       <div className='flex min-h-screen items-center justify-center bg-gray-100'>
         <div className='text-center'>
-          <img
+          <Image
             src={logo_virtual_assistant.src}
             alt='Virtual Assistant'
             className='mx-auto mb-4 w-1/2'
+            width={500} // sesuaikan dengan ukuran yang dibutuhkan
+            height={500} // sesuaikan dengan ukuran yang dibutuhkan
           />
           <h2 className='mb-4 text-2xl font-semibold'>
             Apa yang Virtual Assistant AI bisa bantu?
