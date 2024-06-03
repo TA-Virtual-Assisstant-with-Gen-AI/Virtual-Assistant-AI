@@ -1,0 +1,34 @@
+# Node modules
+node_modules
+node_modules/
+
+# Log files
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Local environment files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Next.js build output
+.next
+out
+
+# Build artifacts
+build
+dist
+
+# MacOS files
+.DS_Store
+
+# Docker files
+Dockerfile*
+docker-compose.yml
+
+# Miscellaneous
+.vscode
+.idea
+*.swp
