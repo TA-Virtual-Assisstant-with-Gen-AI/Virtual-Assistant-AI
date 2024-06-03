@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { handleSignUp as apiHandleSignUp } from '@/components/auth/auth'; // Import handleSignUp from auth component
 import { validateEmail, validatePassword } from './validateEmailPassword';
 import logo_virtual_assistant from '@/public/img/logo_virtual_assistant.png';
+import Image from 'next/image';
 
 export default function SignUpPage() {
   const [email, setEmail] = useState('');
@@ -30,7 +31,11 @@ export default function SignUpPage() {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      const { success, message } = await apiHandleSignUp(email, username, password);
+      const { success, message } = await apiHandleSignUp(
+        email,
+        username,
+        password
+      );
       if (success) {
         console.log('Sign-up successful');
         router.push('/login'); // Navigate to login page after successful sign-up
@@ -119,11 +124,9 @@ export default function SignUpPage() {
                   <span className='ml-3'>Sign Up</span>
                 </button>
                 {error && (
-                  <div className='mt-5 text-xs text-red-500'>
-                    {error}
-                  </div>
+                  <div className='mt-5 text-xs text-red-500'>{error}</div>
                 )}
-                <div className='text-s text-gray-500 mt-4'>
+                <div className='text-s mt-4 text-gray-500'>
                   Already have an account?
                   <a
                     href='/login'
@@ -138,9 +141,9 @@ export default function SignUpPage() {
         </div>
         <div className='mt-10 hidden flex-1 bg-white text-center lg:flex'>
           <div className='m-12 w-full xl:m-16'>
-            <img
+            <Image
               className='w-full bg-contain bg-center bg-no-repeat'
-              src={logo_virtual_assistant.src}
+              src={logo_virtual_assistant}
               alt='Virtual Assistant Logo'
             />
           </div>

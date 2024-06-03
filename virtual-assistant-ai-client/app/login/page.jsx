@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { handleLogin } from '@/components/auth/auth';
 import logo_virtual_assistant from '@/public/img/logo_virtual_assistant.png';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -26,9 +27,9 @@ export default function LoginPage() {
     <div className='py-16'>
       <div className='mx-auto flex max-w-sm overflow-hidden rounded-lg bg-white shadow-lg lg:max-w-4xl'>
         <div className='hidden lg:block lg:w-1/2'>
-          <img
+          <Image
             className='h-full w-full object-contain'
-            src={logo_virtual_assistant.src}
+            src={logo_virtual_assistant}
             alt='Virtual Assistant Logo'
           />
         </div>
@@ -64,7 +65,7 @@ export default function LoginPage() {
                 required
               />
             </div>
-            {error && <p className='mt-4 text-red-500 text-sm'>{error}</p>}
+            {error && <p className='mt-4 text-sm text-red-500'>{error}</p>}
             <div className='mt-8'>
               <button
                 type='submit'
@@ -77,7 +78,7 @@ export default function LoginPage() {
           <div className='mt-4 flex items-center justify-between'>
             <span className='w-1/5 border-b md:w-1/4'></span>
             <div className='text-xs text-gray-500'>
-              Don't have an account?
+              Don&apos;t have an account?
               <a
                 href='/signup'
                 className='ml-1 font-bold text-blue-500 hover:text-blue-700'
