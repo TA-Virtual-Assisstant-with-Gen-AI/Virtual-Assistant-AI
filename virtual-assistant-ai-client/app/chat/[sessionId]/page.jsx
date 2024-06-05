@@ -30,10 +30,13 @@ export default function ChatSession() {
   const handleSendMessage = async () => {
     if (!message.trim()) return;
 
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    const userId = user.id;
+
     try {
       const response = await axiosInstance.post(`${API_URI}/chat/message`, {
         sessionId,
-        userId: 1,
+        userId: userId,
         message,
       });
       setSession((prevSession) => ({
