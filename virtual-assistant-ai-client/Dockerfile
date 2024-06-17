@@ -14,7 +14,7 @@ RUN npm install
 COPY . .
 
 # Set the environment variable
-ENV NEXT_PUBLIC_API_URI=http://35.202.60.199:8080
+ENV NEXT_PUBLIC_API_URI=http://34.171.78.67:8080
 
 # Build the Next.js app
 RUN npm run build
