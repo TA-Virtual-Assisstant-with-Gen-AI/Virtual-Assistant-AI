@@ -1,7 +1,16 @@
 import { Prisma } from '../Prisma';
 import axios from 'axios';
+import { NotFoundError } from '../../error';
 
-// let pendingSessions: { [key: number]: { initiatedBy: number; createdAt: Date } } = {};
+const chatUser = { select: { username: true } };
+
+export async function requireOwnedSession(sessionId: number, userId: number) {
+    const session = await Prisma.client.chatSession.findUnique({
+        where: { id: sessionId, initiatedBy: userId },
+        select: { id: true },
+    });
+    if (!session) throw new NotFoundError('Chat session');
+}
 
 export async function createChatSession(initiatedBy: number) {
     return Prisma.client.chatSession.create({
@@ -11,30 +20,32 @@ export async function createChatSession(initiatedBy: number) {
     });
 }
 
-export async function getChatSessions() {
+export async function getChatSessions(userId: number) {
     return Prisma.client.chatSession.findMany({
+        where: { initiatedBy: userId },
         include: {
-            User: true,
-            messages: true,
+            User: chatUser,
+            messages: { select: { createdAt: true } },
         },
     });
 }
 
-export async function getChatSessionById(sessionId: number) {
+export async function getChatSessionById(sessionId: number, userId: number) {
     return Prisma.client.chatSession.findUnique({
-        where: { id: sessionId },
+        where: { id: sessionId, initiatedBy: userId },
         include: {
             messages: {
                 include: {
-                    User: true,
+                    User: chatUser,
                 },
             },
-            User: true,
+            User: chatUser,
         },
     });
 }
 
 export async function addMessageToSession(sessionId: number, userId: number, content: string) {
+    await requireOwnedSession(sessionId, userId);
     const userMessage = await Prisma.client.message.create({
         data: {
             sessionId,
@@ -69,9 +80,9 @@ export async function addMessageToSession(sessionId: number, userId: number, con
     return { userMessage, botMessage };
 }
 
-export async function getChatHistory(sessionId: number) {
+export async function getChatHistory(sessionId: number, userId: number) {
     return Prisma.client.message.findMany({
-        where: { sessionId },
+        where: { sessionId, ChatSession: { initiatedBy: userId } },
         orderBy: { createdAt: 'asc' },
     });
 }
@@ -99,8 +110,7 @@ async function callLLMAPI(prompt: string): Promise<string> {
     try {
         const response = await axios.post(apiKey, { input_str: prompt });
         return response.data.Answer;
-    } catch (error) {
-        console.error('Error calling LLM API:', error);
+    } catch {
         throw new Error('Failed to get response from LLM API');
     }
 }

@@ -1,29 +1,28 @@
 import { Prisma } from "../Prisma";
 import { IUser } from ".";
-import { DatabaseError } from "../../error";
+import { DatabaseError, UnauthorizedError } from "../../error";
 import bcrypt from 'bcrypt';
-import { RequestError } from "../../error";
 
 export async function getUser(payload: IUser) {
     try {
-        console.log(payload)
         const user = await Prisma.client.user.findFirst({
             where: {
                 email: payload.email?payload.email:""
             }
         })
 
-        if (!user) {
-            throw new RequestError('Invalid username or password', { status: 401 })
+        if (!user || user.id === 0) {
+            throw new UnauthorizedError()
         }
         
         if (!(await bcrypt.compare(payload.password, user.password))) {
-            throw new RequestError('Invalid username or password', { status: 401 })
+            throw new UnauthorizedError()
         }
 
         return user
     } catch (error) {
-        throw new DatabaseError(`Failed to get user from database. ${error}`)
+        if (error instanceof UnauthorizedError) throw error
+        throw new DatabaseError("Failed to get user from database.")
     }
 }
 
@@ -37,7 +36,7 @@ export async function getUserByUsername(username: string) {
 
         return user
     } catch (error) {
-        throw new DatabaseError(`Failed to get user from database. ${error}`)
+        throw new DatabaseError("Failed to get user from database.")
     }
 }
 
@@ -51,7 +50,7 @@ export async function getUserByEmail(email: string) {
 
         return user
     } catch (error) {
-        throw new DatabaseError(`Failed to get user from database. ${error}`)
+        throw new DatabaseError("Failed to get user from database.")
     }
 }
 
@@ -63,11 +62,12 @@ export async function createUser(payload: IUser) {
                 email: payload.email?payload.email:"",
                 username: payload.username?payload.username:"",
                 password: hashedPassword
-            }
+            },
+            select: { id: true, username: true, email: true }
         })
 
         return user
     } catch (error) {
-        throw new DatabaseError(`Failed to add user to database. ${error}`)
+        throw new DatabaseError("Failed to add user to database.")
     }
 }

@@ -3,6 +3,11 @@ node_modules
 
 # Environment variables
 .env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Logs
 logs

@@ -10,7 +10,8 @@ export async function ensureBotUserExists() {
                     id: 0,
                     email: 'bot@chatgpt.com',
                     username: 'ChatGPT Bot',
-                    password: 'bot'
+                    // Bot accounts cannot log in. The schema requires a string.
+                    password: ""
                 },
             });
             console.log('Bot user created');
@@ -18,6 +19,6 @@ export async function ensureBotUserExists() {
             console.log('Bot user already exists');
         }
     } catch (error) {
-        throw new DatabaseError(`Failed to ensure bot user exists in database. ${error}`);
+        throw new DatabaseError("Failed to ensure bot user exists in database.");
     }
 }

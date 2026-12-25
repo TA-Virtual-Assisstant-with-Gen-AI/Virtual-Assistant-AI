@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import axios from 'axios';
 import ProtectedRoute from '@/components/auth/protectedRoute';
 import axiosInstance from '@/components/auth/axiosInstance';
 
@@ -16,8 +15,8 @@ export default function Home() {
       try {
         const response = await axiosInstance.get(`${API_URI}/chat/sessions`);
         setSessions(response.data);
-      } catch (error) {
-        console.error('Failed to fetch sessions:', error);
+      } catch {
+        console.error('Failed to fetch sessions');
       }
     };
 

@@ -10,14 +10,10 @@ export const handleLogin = async (email: string, password: string) => {
     const { token, user } = response.data;
 
     // Set the token in cookies
-    Cookies.set('token', token);
-
-    // Set the user in local storage
-    localStorage.setItem('user', JSON.stringify(user));
+    Cookies.set('token', token, { secure: location.protocol === 'https:', sameSite: 'lax' });
 
     return { success: true, user };
   } catch (error: any) {
-    console.error('Failed to login:', error);
     return { success: false, message: error.response?.data?.message || 'Login failed' };
   }
 };
@@ -32,7 +28,6 @@ export const handleSignUp = async (email: string, username: string, password: st
       return { success: false, message: response.data.message || 'Sign up failed' };
     }
   } catch (error: any) {
-    console.error('Failed to sign up:', error);
     return { success: false, message: error.response?.data?.message || 'Sign up failed' };
   }
 };
@@ -49,7 +44,6 @@ export const handleLogout = async () => {
       return { success: false, message: response.data.message || 'Logout failed' };
     }
   } catch (error: any) {
-    console.error('Failed to logout:', error);
     return { success: false, message: error.response?.data?.message || 'Logout failed' };
   }
 };

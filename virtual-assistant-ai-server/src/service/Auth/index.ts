@@ -27,7 +27,7 @@ export async function register(payload: IUser) {
         if (error instanceof CustomError) {
             throw error
         } else {
-            throw new DatabaseError(`Failed to register user. ${error}`)
+            throw new DatabaseError("Failed to register user.")
         }
     }
 }
@@ -37,7 +37,7 @@ export async function login(payload: IUser) {
     if (!user) {
         throw new UnauthorizedError()
     }
-    const token = jwt.sign({ userId: user.id, email: user.email, username: user.username}, SECRET_KEY, {
+    const token = jwt.sign({ userId: user.id }, SECRET_KEY, {
         expiresIn: '1d',
     });
     return { user: { id: user.id, email: user.email, username: user.username}, message: 'Successfully Login', token: token }

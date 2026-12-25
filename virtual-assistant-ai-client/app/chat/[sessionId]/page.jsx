@@ -6,21 +6,23 @@ import ProtectedRoute from '@/components/auth/protectedRoute';
 import axiosInstance from '@/components/auth/axiosInstance';
 
 export default function ChatSession() {
+  const [loadFailed, setLoadFailed] = useState(false);
   const [session, setSession] = useState(null);
   const [message, setMessage] = useState('');
   const { sessionId } = useParams();
   const API_URI = process.env.NEXT_PUBLIC_API_URI;
 
   useEffect(() => {
-    console.log('MASUK CHAT SESSION PAGE 1!!!!');
     const fetchSession = async () => {
+      setLoadFailed(false);
       try {
         const response = await axiosInstance.get(
           `${API_URI}/chat/session/${sessionId}`
         );
         setSession(response.data);
-      } catch (error) {
-        console.error('Failed to fetch session:', error);
+      } catch {
+        setSession(null);
+        setLoadFailed(true);
       }
     };
 
@@ -33,7 +35,6 @@ export default function ChatSession() {
     try {
       const response = await axiosInstance.post(`${API_URI}/chat/message`, {
         sessionId,
-        userId: 1,
         message,
       });
       setSession((prevSession) => ({
@@ -45,8 +46,8 @@ export default function ChatSession() {
         ],
       }));
       setMessage('');
-    } catch (error) {
-      console.error('Failed to send message:', error);
+    } catch {
+      console.error('Failed to send message');
     }
   };
 
@@ -92,7 +93,7 @@ export default function ChatSession() {
             </div>
           </>
         ) : (
-          <div>Loading...</div>
+          <div>{loadFailed ? 'Chat unavailable.' : 'Loading...'}</div>
         )}
       </div>
     </ProtectedRoute>

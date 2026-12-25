@@ -15,17 +15,10 @@ export default function NewSession() {
   const handleCreateSession = async () => {
     setLoading(true);
     try {
-      const user = JSON.parse(localStorage.getItem('user') || '{}');
-      const userId = user.id;
-
-      const response = await axiosInstance.post(`${API_URI}/chat/session`, {
-        userId: userId,
-      });
-      console.log(response.data);
+      const response = await axiosInstance.post(`${API_URI}/chat/session`);
       const sessionId = response.data.id;
       router.push(`/chat/${sessionId}`);
-    } catch (error) {
-      console.error('Failed to create session:', error);
+    } catch {
       setLoading(false);
     }
   };

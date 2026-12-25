@@ -2,7 +2,6 @@ import { NextFunction, Request, Response } from "express";
 import { NotFoundError, BadRequestError, UnauthorizedError, ValidationError, DatabaseError, ServiceUnavailableError } from "../../error";
 
 export const errorHandling = async (err: Error, _req: Request, res: Response, _next: NextFunction) => {
-    console.error(err)
     switch (true) {
         case err instanceof NotFoundError:
           res.status(404).json({ error: err.message });
@@ -17,12 +16,12 @@ export const errorHandling = async (err: Error, _req: Request, res: Response, _n
           res.status(422).json({ error: err.message, errors: (err as ValidationError).errors });
           break;
         case err instanceof DatabaseError:
-          res.status(500).json({ error: err.message });
+          res.status(500).json({ error: "Database error" });
           break;
         case err instanceof ServiceUnavailableError:
-          res.status(503).json({ error: err.message });
+          res.status(503).json({ error: "Service unavailable" });
           break;
         default:
-          res.status(500).json({ error: `Something went wrong. ${err}` });
+          res.status(500).json({ error: "Something went wrong." });
       }
 }

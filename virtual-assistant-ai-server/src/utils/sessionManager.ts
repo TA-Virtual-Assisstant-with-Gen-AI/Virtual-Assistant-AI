@@ -12,6 +12,8 @@ interface IdleTimeouts {
 const sessionUsers: SessionUsers = {};
 const idleTimeouts: IdleTimeouts = {};
 
+const reportUpdateError = () => console.error('Failed to update chat status');
+
 const joinSession = (sessionId: string, socketId: string) => {
     if (!sessionUsers[sessionId]) {
         sessionUsers[sessionId] = new Set();
@@ -25,7 +27,7 @@ const joinSession = (sessionId: string, socketId: string) => {
     }
 
     // Activate session if it's not active
-    activateChatSession(Number(sessionId));
+    activateChatSession(Number(sessionId)).catch(reportUpdateError);
 };
 
 const leaveSession = (sessionId: string, socketId: string, io: Server) => {
@@ -33,7 +35,7 @@ const leaveSession = (sessionId: string, socketId: string, io: Server) => {
         sessionUsers[sessionId].delete(socketId);
         if (sessionUsers[sessionId].size === 0) {
             delete sessionUsers[sessionId];
-            endChatSession(Number(sessionId));
+            endChatSession(Number(sessionId)).catch(reportUpdateError);
             io.to(sessionId).emit('sessionEnded');
         }
     }
@@ -45,7 +47,7 @@ const disconnect = (socketId: string, io: Server) => {
             sessionUsers[sessionId].delete(socketId);
             if (sessionUsers[sessionId].size === 0) {
                 delete sessionUsers[sessionId];
-                endChatSession(Number(sessionId));
+                endChatSession(Number(sessionId)).catch(reportUpdateError);
                 io.to(sessionId).emit('sessionEnded');
             }
         }
@@ -57,8 +59,7 @@ const checkIdleUsers = (io: Server) => {
         if (sessionUsers[sessionId].size > 0) {
             if (!idleTimeouts[sessionId]) {
                 idleTimeouts[sessionId] = setTimeout(() => {
-                    console.log(`Session ${sessionId} is idle. Ending session.`);
-                    endChatSession(Number(sessionId));
+                    endChatSession(Number(sessionId)).catch(reportUpdateError);
                     io.to(sessionId).emit('sessionEnded');
                     delete sessionUsers[sessionId];
                     delete idleTimeouts[sessionId];

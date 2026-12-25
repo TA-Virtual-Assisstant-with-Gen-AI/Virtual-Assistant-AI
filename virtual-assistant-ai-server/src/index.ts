@@ -42,8 +42,8 @@ dotenv.config();
 
 
   // Ensure bot user exists
-  ensureBotUserExists().catch((error) => {
-    console.error('Error ensuring bot user exists:', error);
+  ensureBotUserExists().catch(() => {
+    console.error('Error ensuring bot user exists');
   });
 
   server.listen(port, () => {

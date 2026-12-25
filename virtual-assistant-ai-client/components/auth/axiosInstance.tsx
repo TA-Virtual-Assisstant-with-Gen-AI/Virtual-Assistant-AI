@@ -13,11 +13,9 @@ axiosInstance.interceptors.request.use(
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-    console.log("berhasil get with bearer token!!!")
     return config;
   },
   (error) => {
-    console.log(error)
     return Promise.reject(error);
   }
 );

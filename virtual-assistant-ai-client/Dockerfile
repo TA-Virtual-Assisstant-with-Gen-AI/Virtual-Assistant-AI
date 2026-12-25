@@ -13,8 +13,9 @@ RUN npm install
 # Copy the rest of your app's source code
 COPY . .
 
-# Set the environment variable
-ENV NEXT_PUBLIC_API_URI=http://34.171.78.67:8080
+# Next.js embeds this public URL in the browser bundle.
+ARG NEXT_PUBLIC_API_URI
+RUN test -n "$NEXT_PUBLIC_API_URI" || (echo "NEXT_PUBLIC_API_URI is required" >&2 && exit 1)
 
 # Build the Next.js app
 RUN npm run build
